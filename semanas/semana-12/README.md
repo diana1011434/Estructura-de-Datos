@@ -32,6 +32,15 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 | 55 min | Taller: diccionario con ABB |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Autocompletar y diccionarios:** Un ABB mantiene las palabras ordenadas y permite buscar, insertar y listar en orden.
+- **TreeMap de Java:** `TreeMap` y `TreeSet` son árboles de búsqueda balanceados: mantienen las claves ordenadas.
+
+## Material de clase
+
+- [Árboles binarios de búsqueda y AVL](../../material/semana-12/abb-y-avl.pdf) (PDF, 0.6 MB)
+
 ## Explicación
 
 ### Propiedad
@@ -49,6 +58,29 @@ Hoja: se quita. Un hijo: el hijo ocupa su lugar. Dos hijos: se reemplaza por su 
 ### Degeneración
 
 Si los datos llegan ordenados (1, 2, 3, 4…), cada nodo queda a la derecha del anterior: la altura es n y las operaciones cuestan O(n). Pruébalo en el laboratorio con “secuencia ordenada”.
+
+## Diagrama: ABB después de insertar 50, 30, 70, 20, 40, 60, 80
+
+Buscar 60: 60 > 50 → derecha; 60 < 70 → izquierda; encontrado en 3 pasos.
+
+```mermaid
+flowchart TD
+  A(("50")) --> B(("30"))
+  A --> C(("70"))
+  B --> D(("20"))
+  B --> E(("40"))
+  C --> F(("60"))
+  C --> G(("80"))
+```
+
+## Diagrama: ABB degenerado al insertar 1, 2, 3, 4
+
+Con datos ordenados el ABB se vuelve una lista: O(n).
+
+```mermaid
+flowchart TD
+  A(("1")) --> B(("2")) --> C(("3")) --> D(("4"))
+```
 
 ## Código de ejemplo
 
@@ -86,6 +118,97 @@ public class ABB {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Altura y validación de ABB
+
+Comprueba que un árbol cumpla la propiedad de ABB usando rangos.
+
+```java
+static boolean esABB(Nodo n, long min, long max) {
+    if (n == null) return true;
+    if (n.dato <= min || n.dato >= max) return false;
+    return esABB(n.izq, min, n.dato) && esABB(n.der, n.dato, max);
+}
+// esABB(raiz, Long.MIN_VALUE, Long.MAX_VALUE)
+```
+
+**Por qué funciona:** no basta comparar con los hijos: todo el subárbol izquierdo debe ser menor que el ancestro.
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Inserta 15, 10, 20, 8, 12, 25 en un ABB y dibújalo.
+
+<details><summary>Ver solución</summary>
+
+15 raíz; 10 y 20 hijos; 8 y 12 hijos de 10; 25 hijo derecho de 20.
+
+</details>
+
+2. ¿Dónde está el mínimo de un ABB?
+
+<details><summary>Ver solución</summary>
+
+En el nodo más a la izquierda.
+
+</details>
+
+3. En el ABB anterior elimina 10 (dos hijos). ¿Quién lo reemplaza?
+
+<details><summary>Ver solución</summary>
+
+Su sucesor inorden: 12.
+
+</details>
+
+### Intermedio
+
+4. Método que cuente los nodos con valor entre a y b.
+
+<details><summary>Ver solución</summary>
+
+Recorre podando: si el nodo es menor que a, solo ve a la derecha; si es mayor que b, solo a la izquierda.
+
+</details>
+
+5. Encuentra el k-ésimo menor elemento de un ABB.
+
+<details><summary>Ver solución</summary>
+
+Inorden con un contador; al llegar a k devuelve el dato.
+
+</details>
+
+6. Diccionario español–inglés con TreeMap; muestra todas las palabras en orden.
+
+<details><summary>Ver solución</summary>
+
+`TreeMap<String,String> d = new TreeMap<>(); for (var e : d.entrySet()) …`
+
+</details>
+
+### Avanzado
+
+7. Ancestro común más cercano de dos valores en un ABB.
+
+<details><summary>Ver solución</summary>
+
+Si ambos son menores que el nodo, baja a la izquierda; si ambos son mayores, a la derecha; si no, ese nodo es el ancestro.
+
+</details>
+
+8. Convierte un arreglo ordenado en un ABB balanceado.
+
+<details><summary>Ver solución</summary>
+
+La raíz es el elemento del medio; repite con cada mitad.
+
+</details>
+
 ## Taller en clase
 
 1. Inserta a mano 50, 30, 70, 20, 40, 60, 80, 35 y dibuja el ABB. Luego elimina 30 y 50.
@@ -109,6 +232,8 @@ Weiss (2013), capítulo de árboles.
 
 - [VisuAlgo: ABB](https://visualgo.net/es/bst)
 - [Buscar en YouTube: arbol binario de busqueda eliminar nodo java](https://www.youtube.com/results?search_query=arbol+binario+de+busqueda+eliminar+nodo+java)
+- [Buscar en YouTube: arbol binario de busqueda insertar eliminar](https://www.youtube.com/results?search_query=arbol+binario+de+busqueda+insertar+eliminar)
+- [Buscar en YouTube: treemap java](https://www.youtube.com/results?search_query=treemap+java)
 
 ## Código en este repositorio
 

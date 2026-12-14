@@ -32,6 +32,16 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 | 60 min | Taller: calculadora con pilas |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Deshacer (Ctrl+Z):** Cada acción se apila; deshacer saca la última.
+- **Compiladores:** Verifican que los paréntesis, llaves y corchetes del código estén balanceados con una pila.
+- **La pila de llamadas:** Cada vez que un método llama a otro, la JVM apila un marco; un StackOverflowError es literalmente una pila llena.
+
+## Material de clase
+
+- [Pilas y colas en Java](../../material/semana-08/pilas-y-colas.pdf) (PDF, 0.1 MB)
+
 ## Explicación
 
 ### LIFO
@@ -49,6 +59,16 @@ Se recorre la expresión: cada símbolo que abre se apila; cada uno que cierra d
 ### Postfija
 
 En notación postfija (`5 3 + 2 *`) no hacen falta paréntesis. Se evalúa con una pila: los números se apilan y cada operador saca dos operandos y apila el resultado.
+
+## Diagrama: Evaluar 5 3 + 2 * con una pila
+
+```mermaid
+flowchart LR
+  A["leer 5<br>pila: 5"] --> B["leer 3<br>pila: 5 3"]
+  B --> C["leer +<br>saca 3 y 5, apila 8<br>pila: 8"]
+  C --> D["leer 2<br>pila: 8 2"]
+  D --> E["leer *<br>saca 2 y 8, apila 16<br>pila: 16"]
+```
 
 ## Código de ejemplo
 
@@ -85,6 +105,109 @@ public class Expresiones {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Pila con arreglo
+
+Implementación propia con crecimiento.
+
+```java
+public class PilaArreglo<T> {
+    private Object[] d = new Object[8];
+    private int tope = 0;
+    public void push(T x) {
+        if (tope == d.length) d = java.util.Arrays.copyOf(d, tope * 2);
+        d[tope++] = x;
+    }
+    @SuppressWarnings("unchecked")
+    public T pop() {
+        if (tope == 0) throw new RuntimeException("Pila vacía");
+        T x = (T) d[--tope];
+        d[tope] = null;               // evita retener el objeto
+        return x;
+    }
+    @SuppressWarnings("unchecked")
+    public T peek() { if (tope == 0) throw new RuntimeException("Pila vacía"); return (T) d[tope - 1]; }
+    public boolean isEmpty() { return tope == 0; }
+}
+```
+
+**Por qué funciona:** todas las operaciones trabajan en el tope: O(1).
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Secuencia: push(4), push(9), pop(), push(1), peek(). ¿Qué devuelve peek?
+
+<details><summary>Ver solución</summary>
+
+1.
+
+</details>
+
+2. Convierte a postfija: (2 + 3) × 4.
+
+<details><summary>Ver solución</summary>
+
+2 3 + 4 ×.
+
+</details>
+
+3. Evalúa la postfija 6 2 / 3 +.
+
+<details><summary>Ver solución</summary>
+
+6.
+
+</details>
+
+### Intermedio
+
+4. Invierte una palabra usando una pila.
+
+<details><summary>Ver solución</summary>
+
+Apila cada carácter y luego desapila concatenando.
+
+</details>
+
+5. Verifica si las etiquetas HTML de un texto están balanceadas.
+
+<details><summary>Ver solución</summary>
+
+Apila las que abren; al encontrar una que cierra, compara con la cima.
+
+</details>
+
+6. Convierte un número decimal a binario con una pila.
+
+<details><summary>Ver solución</summary>
+
+Apila los residuos de dividir entre 2 y desapílalos.
+
+</details>
+
+### Avanzado
+
+7. Algoritmo de Shunting Yard: infija a postfija con precedencia y paréntesis.
+
+<details><summary>Ver solución</summary>
+
+Operandos a la salida; operadores a la pila sacando antes los de mayor o igual precedencia; “(” se apila y “)” saca hasta “(”.
+
+</details>
+
+8. Implementa una pila que dé el mínimo en O(1).
+
+<details><summary>Ver solución</summary>
+
+Usa una segunda pila que guarde el mínimo actual en cada push.
+
+</details>
+
 ## Taller en clase
 
 1. Implementa `PilaArreglo<T>` y `PilaEnlazada<T>` con la misma interfaz.
@@ -108,6 +231,8 @@ Weiss (2013), capítulo de pilas y colas.
 
 - [VisuAlgo: pila](https://visualgo.net/es/list)
 - [Buscar en YouTube: pilas estructura de datos java aplicaciones](https://www.youtube.com/results?search_query=pilas+estructura+de+datos+java+aplicaciones)
+- [Buscar en YouTube: pilas estructura de datos java](https://www.youtube.com/results?search_query=pilas+estructura+de+datos+java)
+- [Buscar en YouTube: notacion postfija pila](https://www.youtube.com/results?search_query=notacion+postfija+pila)
 
 ## Código en este repositorio
 

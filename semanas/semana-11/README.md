@@ -33,6 +33,17 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 | 90 min | Parcial individual escrito y en computador |
 | 15 min | Cierre: qué venía en el parcial y cómo se califica |
 
+## ¿Dónde se usa esto?
+
+- **Sistema de archivos:** Las carpetas de tu computador forman un árbol; el explorador lo recorre para mostrarte el contenido.
+- **HTML:** Cada página web es un árbol (DOM): html contiene body, que contiene div, que contiene p…
+- **Compiladores:** Las expresiones se convierten en árboles de expresión antes de calcularse.
+
+## Material de clase
+
+- [Árboles binarios](../../material/semana-11/arboles-binarios.pdf) (PDF, 3.8 MB)
+- [Video: árboles binarios](../../material/semana-11/arboles-binarios.mp4) (video, 18.3 MB)
+
 ## Explicación
 
 ### Terminología
@@ -50,6 +61,33 @@ Usa una **cola**: se encola la raíz y, al sacar cada nodo, se encolan sus hijos
 ### Árbol de expresión
 
 Las hojas son operandos y los nodos internos operadores. El postorden da la notación postfija; el inorden, la infija.
+
+## Diagrama: Árbol de la expresión (3 + 4) × (5 − 2)
+
+Preorden: × + 3 4 − 5 2 · Inorden: 3 + 4 × 5 − 2 · Postorden: 3 4 + 5 2 − ×
+
+```mermaid
+flowchart TD
+  M(("×")) --> S(("+"))
+  M --> R(("−"))
+  S --> A(("3"))
+  S --> B(("4"))
+  R --> C(("5"))
+  R --> D(("2"))
+```
+
+## Diagrama: Terminología
+
+Altura 3 (contando niveles), 6 nodos, 3 hojas. B es padre de D y E, que son hermanos.
+
+```mermaid
+flowchart TD
+  R["A: raíz, nivel 0"] --> B["B: nivel 1"]
+  R --> C["C: nivel 1"]
+  B --> D["D: hoja, nivel 2"]
+  B --> E["E: hoja, nivel 2"]
+  C --> F["F: hoja, nivel 2"]
+```
 
 ## Código de ejemplo
 
@@ -83,6 +121,105 @@ class Recorridos {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Evaluar un árbol de expresión
+
+Recorrido postorden: primero los hijos, luego el operador.
+
+```java
+static double evaluar(NodoExp n) {
+    if (n.izq == null && n.der == null) return Double.parseDouble(n.valor);
+    double a = evaluar(n.izq), b = evaluar(n.der);
+    return switch (n.valor) {
+        case "+" -> a + b;
+        case "-" -> a - b;
+        case "*" -> a * b;
+        default  -> a / b;
+    };
+}
+```
+
+Salida / resultado:
+
+```text
+evaluar(árbol de (3 + 4) * (5 - 2)) = 21.0
+```
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Escribe los tres recorridos del árbol de terminología del diagrama.
+
+<details><summary>Ver solución</summary>
+
+Pre: A B D E C F. In: D B E A F C. Post: D E B F C A.
+
+</details>
+
+2. ¿Cuántos nodos tiene como máximo un árbol binario de altura 4?
+
+<details><summary>Ver solución</summary>
+
+2⁴ − 1 = 15.
+
+</details>
+
+3. ¿Qué recorrido usarías para borrar un árbol y por qué?
+
+<details><summary>Ver solución</summary>
+
+Postorden: borras los hijos antes que el padre.
+
+</details>
+
+### Intermedio
+
+4. Método que cuente los nodos internos (no hojas).
+
+<details><summary>Ver solución</summary>
+
+`if (n == null || (n.izq == null && n.der == null)) return 0; return 1 + internos(n.izq) + internos(n.der);`
+
+</details>
+
+5. Método que sume todos los valores de un árbol de enteros.
+
+<details><summary>Ver solución</summary>
+
+`return n == null ? 0 : n.dato + suma(n.izq) + suma(n.der);`
+
+</details>
+
+6. Imprime el árbol de lado con sangría según el nivel.
+
+<details><summary>Ver solución</summary>
+
+Inorden inverso (der, raíz, izq) imprimiendo nivel × 4 espacios antes del dato.
+
+</details>
+
+### Avanzado
+
+7. Reconstruye el árbol a partir de preorden y inorden.
+
+<details><summary>Ver solución</summary>
+
+El primero del preorden es la raíz; búscalo en el inorden para separar izquierda y derecha; repite recursivamente.
+
+</details>
+
+8. Calcula el ancho máximo del árbol (el nivel con más nodos).
+
+<details><summary>Ver solución</summary>
+
+Recorrido por niveles con una cola, contando cuántos hay en cada nivel.
+
+</details>
+
 ## Taller en clase
 
 1. Dibuja el árbol de la expresión `(3 + 4) * (5 - 2)` y escribe sus tres recorridos.
@@ -106,6 +243,8 @@ Weiss (2013), capítulo de árboles.
 
 - [VisuAlgo: árbol binario de búsqueda](https://visualgo.net/es/bst)
 - [Buscar en YouTube: recorridos arboles binarios preorden inorden postorden](https://www.youtube.com/results?search_query=recorridos+arboles+binarios+preorden+inorden+postorden)
+- [Buscar en YouTube: arboles binarios recorridos preorden inorden postorden](https://www.youtube.com/results?search_query=arboles+binarios+recorridos+preorden+inorden+postorden)
+- [Buscar en YouTube: arbol de expresion](https://www.youtube.com/results?search_query=arbol+de+expresion)
 
 ## Código en este repositorio
 

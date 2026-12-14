@@ -32,6 +32,15 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 | 60 min | Taller: implementar ListaEnlazada |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Listas que crecen sin copiar:** Un editor de música inserta y quita canciones en medio de la lista sin mover todas las demás: una lista enlazada lo hace en O(1) si ya tienes el nodo.
+- **Memoria del sistema operativo:** El sistema operativo lleva los bloques de memoria libres en listas enlazadas.
+
+## Material de clase
+
+- [Taller de listas enlazadas](../../material/semana-06/taller-listas-enlazadas.pdf) (PDF, 0.2 MB)
+
 ## Explicación
 
 ### Nodo
@@ -49,6 +58,25 @@ Se busca el nodo **anterior** al que se va a eliminar y se hace `anterior.siguie
 ### Casos borde
 
 Lista vacía, un solo elemento, eliminar la cabeza, eliminar el último. La mayoría de errores (`NullPointerException`) vienen de olvidar uno de ellos.
+
+## Diagrama: Lista enlazada simple
+
+```mermaid
+flowchart LR
+  H(["cabeza"]) --> A["Ana | •"] --> B["Luis | •"] --> C["Sofía | •"] --> N(["null"])
+  T(["cola"]) -.-> C
+```
+
+## Diagrama: Eliminar a Luis
+
+Se cambia la referencia del nodo anterior; el nodo saltado lo recoge el recolector de basura.
+
+```mermaid
+flowchart LR
+  A["Ana | •"] -- "ahora apunta a Sofía" --> C["Sofía | •"]
+  A -. "antes" .-> B["Luis | •"]
+  B -.-> C
+```
 
 ## Código de ejemplo
 
@@ -88,6 +116,108 @@ public class ListaEnlazada<T> {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Invertir una lista enlazada
+
+Cambia el sentido de las referencias en una pasada.
+
+```java
+public void invertir() {
+    Nodo<T> ant = null, act = cabeza;
+    cola = cabeza;
+    while (act != null) {
+        Nodo<T> sig = act.sig;   // guarda el siguiente
+        act.sig = ant;           // invierte el enlace
+        ant = act;               // avanza
+        act = sig;
+    }
+    cabeza = ant;
+}
+```
+
+Salida / resultado:
+
+```text
+Ana -> Luis -> Sofía  ⇒  Sofía -> Luis -> Ana
+```
+
+**Por qué funciona:** tres referencias (anterior, actual, siguiente) permiten invertir sin perder el resto de la lista: O(n) tiempo, O(1) espacio.
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Dibuja la lista después de agregarInicio(3), agregarInicio(7), agregarFinal(5).
+
+<details><summary>Ver solución</summary>
+
+7 → 3 → 5 → null.
+
+</details>
+
+2. ¿Qué pasa si eliminas la cabeza y no actualizas la referencia cabeza?
+
+<details><summary>Ver solución</summary>
+
+La lista sigue “empezando” en el nodo eliminado: error lógico.
+
+</details>
+
+3. Recorre la lista e imprime cada dato.
+
+<details><summary>Ver solución</summary>
+
+`for (Nodo n = cabeza; n != null; n = n.sig) System.out.println(n.dato);`
+
+</details>
+
+### Intermedio
+
+4. Método contar(T x) que diga cuántas veces aparece x.
+
+<details><summary>Ver solución</summary>
+
+Recorrido con contador y equals.
+
+</details>
+
+5. Método obtener(int i) que devuelva el dato de la posición i.
+
+<details><summary>Ver solución</summary>
+
+Avanza i veces desde la cabeza; valida 0 ≤ i < n.
+
+</details>
+
+6. Elimina todos los nodos con un valor dado.
+
+<details><summary>Ver solución</summary>
+
+Primero quita los de la cabeza en un while; luego recorre saltando los que coinciden.
+
+</details>
+
+### Avanzado
+
+7. Detecta si una lista tiene un ciclo (algoritmo de la tortuga y la liebre).
+
+<details><summary>Ver solución</summary>
+
+Una referencia avanza de a 1 y otra de a 2; si se encuentran, hay ciclo.
+
+</details>
+
+8. Mezcla dos listas ordenadas en una sola ordenada sin crear nodos nuevos.
+
+<details><summary>Ver solución</summary>
+
+Compara las cabezas y enlaza el menor; avanza en esa lista.
+
+</details>
+
 ## Taller en clase
 
 1. Implementa `ListaEnlazada<T>` con agregarInicio, agregarFinal, eliminar, buscar, tamanio y toString.
@@ -111,6 +241,8 @@ Weiss (2013), capítulo de listas.
 
 - [VisuAlgo: lista enlazada](https://visualgo.net/es/list)
 - [Buscar en YouTube: lista enlazada simple java implementacion](https://www.youtube.com/results?search_query=lista+enlazada+simple+java+implementacion)
+- [Buscar en YouTube: lista enlazada simple java](https://www.youtube.com/results?search_query=lista+enlazada+simple+java)
+- [Buscar en YouTube: invertir lista enlazada](https://www.youtube.com/results?search_query=invertir+lista+enlazada)
 
 ## Código en este repositorio
 

@@ -33,6 +33,11 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 | 90 min | Parcial individual escrito y en computador |
 | 15 min | Cierre: qué venía en el parcial y cómo se califica |
 
+## ¿Dónde se usa esto?
+
+- **Tiendas en línea:** “Ordenar por precio” o “por más vendidos” ejecuta un algoritmo de ordenamiento sobre miles de productos.
+- **Collections.sort:** Java usa TimSort, una mezcla de merge sort e inserción, porque los datos reales suelen venir casi ordenados.
+
 ## Explicación
 
 ### Métodos simples O(n²)
@@ -50,6 +55,26 @@ Escoge un pivote, deja los menores a la izquierda y los mayores a la derecha, y 
 ### Estabilidad
 
 Un ordenamiento es estable si mantiene el orden original de los elementos iguales. Importa al ordenar por varios criterios (primero por nombre, luego por nota).
+
+## Diagrama: Merge sort: dividir y mezclar
+
+log₂ n niveles de división y n trabajo de mezcla en cada nivel: O(n log n).
+
+```mermaid
+flowchart TD
+  A["38 27 43 3 9 82 10"] --> B["38 27 43 3"]
+  A --> C["9 82 10"]
+  B --> D["38 27"] --> D2["27 38"]
+  B --> E["43 3"] --> E2["3 43"]
+  C --> F["9 82"] --> F2["9 82"]
+  C --> G["10"]
+  D2 --> H["3 27 38 43"]
+  E2 --> H
+  F2 --> I["9 10 82"]
+  G --> I
+  H --> J["3 9 10 27 38 43 82"]
+  I --> J
+```
 
 ## Código de ejemplo
 
@@ -76,6 +101,123 @@ static void mergeSort(int[] a, int ini, int fin) {     // O(n log n)
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Quick sort
+
+Partición de Lomuto: el pivote es el último elemento.
+
+```java
+static void quick(int[] a, int lo, int hi) {
+    if (lo >= hi) return;
+    int p = a[hi], i = lo;
+    for (int j = lo; j < hi; j++)
+        if (a[j] < p) { int t = a[i]; a[i] = a[j]; a[j] = t; i++; }
+    int t = a[i]; a[i] = a[hi]; a[hi] = t;     // pivote a su lugar
+    quick(a, lo, i - 1);
+    quick(a, i + 1, hi);
+}
+```
+
+Salida / resultado:
+
+```text
+{38, 27, 43, 3, 9, 82, 10} -> {3, 9, 10, 27, 38, 43, 82}
+```
+
+**Por qué funciona:** después de partir, el pivote queda en su posición definitiva; se repite a cada lado.
+
+### Ejemplo 2: Burbuja con bandera
+
+Si en una pasada no hubo intercambios, ya está ordenado.
+
+```java
+static void burbuja(int[] a) {
+    boolean cambio = true;
+    for (int pasada = 0; pasada < a.length - 1 && cambio; pasada++) {
+        cambio = false;
+        for (int j = 0; j < a.length - 1 - pasada; j++)
+            if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; cambio = true; }
+    }
+}
+```
+
+**Por qué funciona:** con un arreglo ya ordenado termina en una pasada: O(n) en el mejor caso.
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Haz a mano las pasadas de burbuja sobre {5, 1, 4, 2}.
+
+<details><summary>Ver solución</summary>
+
+{1,4,2,5} → {1,2,4,5} → sin cambios.
+
+</details>
+
+2. Haz a mano selección sobre {29, 10, 14, 37, 13}.
+
+<details><summary>Ver solución</summary>
+
+{10,29,14,37,13} → {10,13,14,37,29} → {10,13,14,37,29} → {10,13,14,29,37}.
+
+</details>
+
+3. ¿Cuál es el peor caso de quick sort?
+
+<details><summary>Ver solución</summary>
+
+Cuando el pivote es siempre el menor o el mayor (arreglo ya ordenado con pivote fijo): O(n²).
+
+</details>
+
+### Intermedio
+
+4. Ordena un arreglo de String alfabéticamente con inserción usando compareTo.
+
+<details><summary>Ver solución</summary>
+
+`while (j >= 0 && a[j].compareTo(clave) > 0)`
+
+</details>
+
+5. Ordena estudiantes por nota descendente y, si empatan, por nombre (Comparator encadenado).
+
+<details><summary>Ver solución</summary>
+
+`Comparator.comparingDouble(Est::nota).reversed().thenComparing(Est::nombre)`
+
+</details>
+
+6. Mide el tiempo de burbuja, inserción, merge y Arrays.sort con 50.000 enteros aleatorios.
+
+<details><summary>Ver solución</summary>
+
+Burbuja e inserción tardan segundos; merge y Arrays.sort, milisegundos.
+
+</details>
+
+### Avanzado
+
+7. Implementa counting sort para notas enteras de 0 a 100 en O(n + k).
+
+<details><summary>Ver solución</summary>
+
+Arreglo contador de 101 posiciones y luego reconstruye en orden.
+
+</details>
+
+8. Encuentra el k-ésimo menor elemento sin ordenar todo (quickselect).
+
+<details><summary>Ver solución</summary>
+
+Parte como quick sort y sigue solo por el lado donde está la posición k: O(n) promedio.
+
+</details>
+
 ## Taller en clase
 
 1. Implementa burbuja, selección e inserción y cuenta comparaciones e intercambios.
@@ -99,6 +241,8 @@ Weiss (2013), capítulo de ordenamiento.
 
 - [VisuAlgo: ordenamiento](https://visualgo.net/es/sorting)
 - [Buscar en YouTube: algoritmos de ordenamiento explicacion visual](https://www.youtube.com/results?search_query=algoritmos+de+ordenamiento+explicacion+visual)
+- [Buscar en YouTube: algoritmos de ordenamiento visualizacion](https://www.youtube.com/results?search_query=algoritmos+de+ordenamiento+visualizacion)
+- [Buscar en YouTube: merge sort quick sort explicacion](https://www.youtube.com/results?search_query=merge+sort+quick+sort+explicacion)
 
 ## Código en este repositorio
 

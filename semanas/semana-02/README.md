@@ -32,6 +32,15 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 | 60 min | Taller: T(n) de fragmentos de código |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Apps que escalan:** Un algoritmo que tarda 1 segundo con 1.000 usuarios puede tardar 11 días con un millón si es O(n²). Por eso las empresas analizan antes de lanzar.
+- **Entrevistas técnicas:** Las empresas de tecnología preguntan siempre el costo de tu solución.
+
+## Material de clase
+
+- [Optimización del cálculo de T(n)](../../material/semana-02/calculo-de-t-n.pdf) (PDF, 1.7 MB)
+
 ## Explicación
 
 ### ¿Por qué analizar?
@@ -49,6 +58,18 @@ Simple: n. Anidados de n: n². Triangular (j desde i): n(n+1)/2. Uno que divide 
 ### Mejor, peor y promedio
 
 En la búsqueda lineal el mejor caso es 1 comparación (está al inicio) y el peor n (no está). Casi siempre nos interesa el **peor caso**: es una garantía.
+
+## Diagrama: Cómo contar operaciones
+
+```mermaid
+flowchart TD
+  A["Fragmento de código"] --> B{"¿Qué tipo de instrucción?"}
+  B -- "asignación, comparación, aritmética" --> C["cuesta 1"]
+  B -- "ciclo de n vueltas" --> D["n × costo del cuerpo"]
+  B -- "ciclos seguidos" --> E["se SUMAN"]
+  B -- "ciclos anidados" --> F["se MULTIPLICAN"]
+  B -- "ciclo que divide entre 2" --> G["log₂ n vueltas"]
+```
 
 ## Código de ejemplo
 
@@ -77,6 +98,120 @@ public class Medir {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: T(n) de dos ciclos anidados
+
+Cuenta cuántas veces se ejecuta la instrucción del cuerpo.
+
+```java
+int c = 0;
+for (int i = 0; i < n; i++)         // n vueltas
+    for (int j = 0; j < n; j++)     // n vueltas por cada i
+        c++;                        // se ejecuta n · n veces
+// T(n) = n²
+```
+
+Salida / resultado:
+
+```text
+n = 10 -> c = 100
+n = 100 -> c = 10.000
+```
+
+### Ejemplo 2: Ciclo triangular
+
+j empieza en i.
+
+```java
+for (int i = 0; i < n; i++)
+    for (int j = i; j < n; j++)
+        c++;
+// n + (n-1) + ... + 1 = n(n+1)/2
+```
+
+Salida / resultado:
+
+```text
+n = 10 -> c = 55
+```
+
+**Por qué funciona:** la suma de 1 a n es n(n + 1)/2, que sigue creciendo como n².
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Calcula T(n): `for (i=0;i<n;i++) s+=i;`
+
+<details><summary>Ver solución</summary>
+
+≈ n (más constantes).
+
+</details>
+
+2. T(n) de dos ciclos de n seguidos.
+
+<details><summary>Ver solución</summary>
+
+2n.
+
+</details>
+
+3. ¿Cuántas vueltas da `for (i=1; i<n; i*=2)` con n = 1.024?
+
+<details><summary>Ver solución</summary>
+
+10 (log₂ 1.024).
+
+</details>
+
+### Intermedio
+
+4. T(n) de un ciclo de n con un ciclo interno de 5 vueltas fijas.
+
+<details><summary>Ver solución</summary>
+
+5n.
+
+</details>
+
+5. Cuenta las comparaciones de la búsqueda lineal en el peor caso y en el mejor.
+
+<details><summary>Ver solución</summary>
+
+Peor: n. Mejor: 1.
+
+</details>
+
+6. Mide con System.nanoTime el algoritmo O(n²) para n = 1.000, 2.000 y 4.000. ¿Cuánto crece el tiempo al duplicar n?
+
+<details><summary>Ver solución</summary>
+
+Aproximadamente se multiplica por 4.
+
+</details>
+
+### Avanzado
+
+7. T(n) de: `for(i=1;i<=n;i*=2) for(j=0;j<n;j++) c++;`
+
+<details><summary>Ver solución</summary>
+
+n · log₂ n.
+
+</details>
+
+8. Escribe dos algoritmos para saber si un arreglo tiene un par que sume k: uno O(n²) y otro O(n) con un HashSet.
+
+<details><summary>Ver solución</summary>
+
+O(n): recorre y pregunta si k − a[i] ya está en el conjunto; si no, agrega a[i].
+
+</details>
+
 ## Taller en clase
 
 1. Calcula T(n) de cinco fragmentos de código dados en clase.
@@ -99,3 +234,5 @@ Weiss (2013), capítulo de análisis de algoritmos.
 ## Videos y recursos
 
 - [Buscar en YouTube: analisis de algoritmos conteo de operaciones T(n)](https://www.youtube.com/results?search_query=analisis+de+algoritmos+conteo+de+operaciones+T(n))
+- [Buscar en YouTube: analisis de algoritmos complejidad temporal](https://www.youtube.com/results?search_query=analisis+de+algoritmos+complejidad+temporal)
+- [Buscar en YouTube: como calcular T(n)](https://www.youtube.com/results?search_query=como+calcular+T(n))

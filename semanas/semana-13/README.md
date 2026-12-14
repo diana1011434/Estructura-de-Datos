@@ -32,6 +32,11 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 | 55 min | Taller: rotaciones a mano e implementación |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Bases de datos:** Los índices de SQL Server, Oracle y MySQL son árboles B balanceados: garantizan pocas lecturas de disco por búsqueda.
+- **Mapas y juegos:** Los quadtrees dividen un mapa en cuadrantes para encontrar rápido los objetos cercanos.
+
 ## Explicación
 
 ### AVL
@@ -49,6 +54,23 @@ Desbalance izquierda-izquierda: rotación simple a la derecha. Derecha-derecha: 
 ### Trie y otras
 
 Un **trie** guarda palabras letra por letra: ideal para autocompletar. Los **quadtrees** dividen el espacio en cuadrantes (mapas, juegos). Los **árboles B** se usan en los índices de las bases de datos.
+
+## Diagrama: Rotación simple a la izquierda (caso derecha-derecha)
+
+```mermaid
+flowchart LR
+  subgraph Antes["Antes: desbalance en 10"]
+    direction TB
+    A(("10")) --> B(("20"))
+    B --> C(("30"))
+  end
+  subgraph Despues["Después"]
+    direction TB
+    D(("20")) --> E(("10"))
+    D --> F(("30"))
+  end
+  Antes ==> Despues
+```
 
 ## Código de ejemplo
 
@@ -84,6 +106,122 @@ class AVL {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Min-heap en arreglo
+
+Insertar sube el elemento; extraer baja la raíz.
+
+```java
+class MinHeap {
+    private int[] h = new int[16];
+    private int n = 0;
+    void insertar(int x) {
+        if (n == h.length) h = java.util.Arrays.copyOf(h, n * 2);
+        int i = n++;
+        h[i] = x;
+        while (i > 0 && h[(i - 1) / 2] > h[i]) {          // sube
+            int p = (i - 1) / 2, t = h[p]; h[p] = h[i]; h[i] = t; i = p;
+        }
+    }
+    int extraerMin() {
+        int min = h[0];
+        h[0] = h[--n];
+        int i = 0;
+        while (true) {                                      // baja
+            int l = 2 * i + 1, r = l + 1, m = i;
+            if (l < n && h[l] < h[m]) m = l;
+            if (r < n && h[r] < h[m]) m = r;
+            if (m == i) break;
+            int t = h[m]; h[m] = h[i]; h[i] = t; i = m;
+        }
+        return min;
+    }
+}
+```
+
+Salida / resultado:
+
+```text
+insertar 5, 3, 8, 1 -> extraerMin() = 1, luego 3
+```
+
+**Por qué funciona:** las dos operaciones recorren a lo sumo la altura: O(log n).
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Calcula el factor de balance de cada nodo del ABB 30, 20, 10.
+
+<details><summary>Ver solución</summary>
+
+30: +2 (desbalanceado), 20: +1, 10: 0. Requiere rotación simple a la derecha.
+
+</details>
+
+2. ¿Cuál es la altura máxima de un AVL con 1.000 nodos (aprox.)?
+
+<details><summary>Ver solución</summary>
+
+Alrededor de 1,44 · log₂ 1.000 ≈ 14.
+
+</details>
+
+3. En un heap en arreglo, ¿dónde está el padre del índice 9?
+
+<details><summary>Ver solución</summary>
+
+(9 − 1) / 2 = 4.
+
+</details>
+
+### Intermedio
+
+4. Inserta en AVL: 50, 40, 30, 45, 47. Indica cada rotación.
+
+<details><summary>Ver solución</summary>
+
+30 causa rotación simple derecha en 50; 47 causa rotación doble (izquierda-derecha) en 50.
+
+</details>
+
+5. Heap sort: ordena un arreglo insertando todo en un min-heap y extrayendo.
+
+<details><summary>Ver solución</summary>
+
+O(n log n).
+
+</details>
+
+6. Trie: inserta “casa”, “cama”, “cata” y dibújalo.
+
+<details><summary>Ver solución</summary>
+
+c → a → {s → a, m → a, t → a}: comparten el prefijo “ca”.
+
+</details>
+
+### Avanzado
+
+7. Implementa un trie con insertar y listarConPrefijo para autocompletar.
+
+<details><summary>Ver solución</summary>
+
+Cada nodo tiene un Map<Character, Nodo> y una bandera fin; para listar, baja por el prefijo y recorre en profundidad.
+
+</details>
+
+8. Compara la altura de un ABB y un AVL al insertar 1 a 1.000 en orden.
+
+<details><summary>Ver solución</summary>
+
+ABB: 1.000. AVL: 10.
+
+</details>
+
 ## Taller en clase
 
 1. Inserta a mano en un AVL: 10, 20, 30, 40, 50, 25. Indica cada rotación.
@@ -108,6 +246,8 @@ Weiss (2013), capítulos de árboles balanceados y montículos.
 - [VisuAlgo: AVL](https://visualgo.net/es/bst)
 - [VisuAlgo: montículo binario](https://visualgo.net/es/heap)
 - [Buscar en YouTube: arbol AVL rotaciones explicacion](https://www.youtube.com/results?search_query=arbol+AVL+rotaciones+explicacion)
+- [Buscar en YouTube: arbol AVL rotaciones paso a paso](https://www.youtube.com/results?search_query=arbol+AVL+rotaciones+paso+a+paso)
+- [Buscar en YouTube: heap monticulo binario](https://www.youtube.com/results?search_query=heap+monticulo+binario)
 
 ## Código en este repositorio
 
