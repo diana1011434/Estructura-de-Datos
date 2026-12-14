@@ -48,6 +48,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - [Descargar Apache NetBeans](https://netbeans.apache.org/front/main/download/) (enlace oficial)
 - [VisuAlgo: animaciones de estructuras de datos](https://visualgo.net/es) (enlace oficial)
 
+## Programa completo en Java: El TAD Fracción
+
+Un tipo abstracto de datos completo: los datos de la fracción quedan ocultos (private) y solo se usan con sus operaciones. El invariante —denominador positivo y fracción simplificada— se garantiza en el constructor. Las fracciones y el resultado se dibujan como tortas.
+
+![El TAD Fracción](../../java/semana-01/TADFraccion.png)
+
+Código: [TADFraccion.java](../../java/semana-01/TADFraccion.java)
+
+Para ejecutarlo: `java TADFraccion.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega las operaciones comparar(otra) y equals, respetando el invariante.
+2. Agrega potencia(n) con exponentes negativos.
+3. Crea el TAD Polinomio con sumar, multiplicar y evaluar(x).
+4. Escribe la especificación del TAD (nombre, operaciones, precondiciones y poscondiciones) antes de programarlo.
+
 ## Explicación
 
 ### Estructura de datos

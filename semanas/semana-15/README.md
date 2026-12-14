@@ -38,6 +38,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Internet:** Los routers son vértices y los cables aristas; los paquetes buscan caminos en el grafo.
 - **Prerrequisitos:** El plan de estudios es un grafo dirigido: no puedes ver Estructuras sin Programación.
 
+## Programa completo en Java: Recorridos BFS y DFS
+
+Un grafo no dirigido con listas de adyacencia; al lado se ven su matriz y sus listas. Anima el recorrido en anchura (con cola) y en profundidad (con pila) desde el vértice que elijas, y marca el árbol de descubrimiento. Haz clic en dos vértices para crear o borrar una arista.
+
+![Recorridos BFS y DFS](../../java/semana-15/RecorridosGrafo.png)
+
+Código: [RecorridosGrafo.java](../../java/semana-15/RecorridosGrafo.java)
+
+Para ejecutarlo: `java RecorridosGrafo.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Detecta si el grafo tiene ciclos.
+2. Cuenta las componentes conexas después de borrar algunas aristas.
+3. Con BFS, muestra la distancia en aristas desde el inicio a cada vértice.
+4. Implementa DFS recursivo y compara el orden con la versión con pila.
+
 ## Explicación
 
 ### Conceptos

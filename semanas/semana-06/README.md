@@ -41,6 +41,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 
 - [Taller de listas enlazadas](../../material/semana-06/taller-listas-enlazadas.pdf) (PDF, 0.2 MB)
 
+## Programa completo en Java: Lista enlazada simple
+
+Una lista enlazada simple implementada desde cero con la clase Nodo (dato y siguiente). Inserta al inicio, al final o en una posición, elimina, busca e invierte la lista; los nodos y sus referencias se dibujan con flechas.
+
+![Lista enlazada simple](../../java/semana-06/ListaEnlazadaVisual.png)
+
+Código: [ListaEnlazadaVisual.java](../../java/semana-06/ListaEnlazadaVisual.java)
+
+Para ejecutarlo: `java ListaEnlazadaVisual.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega una referencia cola para que insertarFinal sea O(1).
+2. Agrega eliminarDuplicados() y ordenar() (por inserción) sin crear nodos nuevos.
+3. Encuentra el nodo del medio con un solo recorrido (dos punteros, uno el doble de rápido).
+4. Hazla genérica: Lista, e implementa Iterable para usarla en un for-each.
+
 ## Explicación
 
 ### Nodo

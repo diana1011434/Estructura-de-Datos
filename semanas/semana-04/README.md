@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **ArrayList por dentro:** Cada vez que agregas a una lista en Java, por debajo hay un arreglo que se duplica cuando se llena.
 - **Buscar en un diccionario:** No lees el diccionario desde la A: lo abres por la mitad y descartas. Eso es búsqueda binaria.
 
+## Programa completo en Java: Arreglo dinámico y búsqueda binaria
+
+Un arreglo dinámico ordenado hecho a mano: cuando se llena se duplica su capacidad y se copian los elementos, como hace ArrayList. Se muestra la memoria reservada, el número de copias y el costo amortizado. Incluye la búsqueda binaria animada con lo, hi y mid.
+
+![Arreglo dinámico y búsqueda binaria](../../java/semana-04/ArregloDinamico.png)
+
+Código: [ArregloDinamico.java](../../java/semana-04/ArregloDinamico.java)
+
+Para ejecutarlo: `java ArregloDinamico.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Cambia el crecimiento de ×2 a +10 casillas e inserta 1000 elementos: compara el total de copias.
+2. Haz que el arreglo se reduzca a la mitad cuando quede ocupado a menos de un cuarto.
+3. Usa búsqueda binaria también para encontrar la posición de inserción.
+4. Hazlo genérico: ArregloOrdenado>.
+
 ## Explicación
 
 ### Arreglo estático

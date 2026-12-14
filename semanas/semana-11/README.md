@@ -44,6 +44,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - [Árboles binarios](../../material/semana-11/arboles-binarios.pdf) (PDF, 3.8 MB)
 - [Video: árboles binarios](../../material/semana-11/arboles-binarios.mp4) (video, 18.3 MB)
 
+## Programa completo en Java: Recorridos de un árbol de expresión
+
+Un árbol binario que representa la expresión (8 − 3) × (2 + 4 / 2) + 6. Anima los recorridos preorden, inorden, postorden y por niveles, numera el orden de visita y evalúa la expresión de forma recursiva. También calcula altura, nodos y hojas.
+
+![Recorridos de un árbol de expresión](../../java/semana-11/RecorridosArbol.png)
+
+Código: [RecorridosArbol.java](../../java/semana-11/RecorridosArbol.java)
+
+Para ejecutarlo: `java RecorridosArbol.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Construye el árbol a partir de una expresión postfija escrita por el usuario (usa una pila de nodos).
+2. Imprime la expresión en inorden con los paréntesis necesarios.
+3. Agrega el recorrido inorden sin recursión, usando una pila.
+4. Cuenta los nodos de cada nivel y muestra el nivel más ancho.
+
 ## Explicación
 
 ### Terminología

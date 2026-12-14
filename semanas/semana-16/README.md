@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Navegación GPS:** Waze y Google Maps usan variantes de Dijkstra (A*) con el tiempo de viaje como peso.
 - **Redes eléctricas y de fibra:** Conectar todas las sedes de una empresa con el menor cableado es un árbol de expansión mínima.
 
+## Programa completo en Java: Ruta más corta entre ciudades
+
+Un mapa de ciudades de Colombia con distancias aproximadas por carretera. Elige origen y destino y el algoritmo de Dijkstra, con una cola de prioridad, encuentra la ruta más corta y llena la tabla de distancias. El botón de Prim calcula el árbol de expansión mínima para comparar los dos problemas.
+
+![Ruta más corta entre ciudades](../../java/semana-16/RutaMasCorta.png)
+
+Código: [RutaMasCorta.java](../../java/semana-16/RutaMasCorta.java)
+
+Para ejecutarlo: `java RutaMasCorta.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega más ciudades y tramos (Santa Marta, Pasto, Manizales…).
+2. Implementa Kruskal con conjuntos disjuntos y verifica que da el mismo total que Prim.
+3. Agrega el tiempo de viaje como segundo peso y permite elegir qué minimizar.
+4. Implementa Floyd-Warshall y muestra la matriz de distancias entre todas las ciudades.
+
 ## Explicación
 
 ### Dijkstra

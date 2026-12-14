@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Bases de datos:** Los índices de SQL Server, Oracle y MySQL son árboles B balanceados: garantizan pocas lecturas de disco por búsqueda.
 - **Mapas y juegos:** Los quadtrees dividen un mapa en cuadrantes para encontrar rápido los objetos cercanos.
 
+## Programa completo en Java: Árbol AVL frente a ABB
+
+Inserta claves en un árbol AVL: cada nodo muestra su factor de balance y, cuando llega a 2 o −2, se aplica la rotación simple o doble que corresponde. Al lado está el ABB sin balancear con las mismas claves, para comparar alturas; prueba insertar 1 a 10 en orden.
+
+![Árbol AVL frente a ABB](../../java/semana-13/ArbolAVLVisual.png)
+
+Código: [ArbolAVLVisual.java](../../java/semana-13/ArbolAVLVisual.java)
+
+Para ejecutarlo: `java ArbolAVLVisual.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Implementa la eliminación en el AVL con sus rotaciones.
+2. Cuenta las rotaciones de cada tipo al insertar 1000 claves al azar.
+3. Grafica la altura del AVL y la del ABB a medida que se insertan claves ordenadas.
+4. Verifica después de cada operación que todos los factores de balance estén entre −1 y 1.
+
 ## Explicación
 
 ### AVL

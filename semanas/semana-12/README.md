@@ -41,6 +41,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 
 - [Árboles binarios de búsqueda y AVL](../../material/semana-12/abb-y-avl.pdf) (PDF, 0.6 MB)
 
+## Programa completo en Java: Árbol binario de búsqueda
+
+Inserta, busca y elimina claves en un ABB implementado desde cero. La búsqueda resalta el camino recorrido; la eliminación cubre los tres casos (hoja, un hijo y dos hijos con el sucesor). El recorrido inorden muestra que las claves salen ordenadas.
+
+![Árbol binario de búsqueda](../../java/semana-12/ArbolBusquedaVisual.png)
+
+Código: [ArbolBusquedaVisual.java](../../java/semana-12/ArbolBusquedaVisual.java)
+
+Para ejecutarlo: `java ArbolBusquedaVisual.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega mínimo, máximo, sucesor y predecesor de una clave.
+2. Cuenta cuántas claves hay en un rango [a, b] sin recorrer todo el árbol.
+3. Inserta 1, 2, 3… 15 en orden y explica por qué la altura es 15.
+4. Verifica si un árbol cualquiera cumple la propiedad de ABB.
+
 ## Explicación
 
 ### Propiedad

@@ -38,6 +38,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Caché:** Los navegadores y servidores guardan respuestas en tablas hash para no volver a pedirlas.
 - **Detectar duplicados:** Saber si un correo ya está registrado entre millones es O(1) con un HashSet.
 
+## Programa completo en Java: Tabla hash con encadenamiento
+
+Un diccionario de términos guardado en una tabla hash con encadenamiento: cada casilla es una lista enlazada. Se ve el valor hash de cada clave, las colisiones y el factor de carga; cuando supera 0,75 la tabla se agranda y se reinsertan todas las claves (rehash).
+
+![Tabla hash con encadenamiento](../../java/semana-14/TablaHashVisual.png)
+
+Código: [TablaHashVisual.java](../../java/semana-14/TablaHashVisual.java)
+
+Para ejecutarlo: `java TablaHashVisual.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Implementa la versión con direccionamiento abierto y sondeo lineal, y compara las colisiones.
+2. Cambia la función hash por la suma de los caracteres y muestra por qué produce más colisiones.
+3. Cuenta palabras de un texto (frecuencia de cada palabra) con tu tabla.
+4. Agrega un método que muestre la longitud de la cadena más larga.
+
 ## Explicación
 
 ### Idea

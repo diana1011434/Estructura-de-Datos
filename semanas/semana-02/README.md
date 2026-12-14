@@ -41,6 +41,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 
 - [Optimización del cálculo de T(n)](../../material/semana-02/calculo-de-t-n.pdf) (PDF, 1.7 MB)
 
+## Programa completo en Java: Contar operaciones de verdad
+
+Ejecuta cuatro algoritmos para tamaños de n que se duplican (10, 20, 40… 320) y cuenta sus operaciones elementales con un contador. La tabla y la gráfica muestran cómo crece cada uno y se comparan con su fórmula exacta.
+
+![Contar operaciones de verdad](../../java/semana-02/ContadorOperaciones.png)
+
+Código: [ContadorOperaciones.java](../../java/semana-02/ContadorOperaciones.java)
+
+Para ejecutarlo: `java ContadorOperaciones.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega la búsqueda secuencial (peor caso) y verifica que cuenta exactamente n.
+2. Agrega un algoritmo con tres ciclos anidados y predice su fórmula antes de ejecutarlo.
+3. Mide también el tiempo real con System.nanoTime y compara con las operaciones contadas.
+4. Agrega una columna con el cociente cuenta(2n) / cuenta(n) para cada algoritmo.
+
 ## Explicación
 
 ### ¿Por qué analizar?

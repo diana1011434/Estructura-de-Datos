@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Escoger la librería correcta:** La documentación de Java indica la complejidad de cada operación: ArrayList.get es O(1) y LinkedList.get es O(n). Leerla evita lentitudes.
 - **Big Data:** Con millones de registros solo sirven algoritmos O(n log n) o mejores.
 
+## Programa completo en Java: ¿Qué tan rápido crece?
+
+Grafica las funciones de crecimiento O(1), O(log n), O(n), O(n log n), O(n²), O(n³) y O(2ⁿ). Escribe un tamaño n y calcula cuánto tardaría un computador de mil millones de operaciones por segundo con cada una, además de la memoria de un arreglo de n enteros.
+
+![¿Qué tan rápido crece?](../../java/semana-03/CrecimientoAsintotico.png)
+
+Código: [CrecimientoAsintotico.java](../../java/semana-03/CrecimientoAsintotico.java)
+
+Para ejecutarlo: `java CrecimientoAsintotico.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega O(n!) y encuentra el n más grande que se puede resolver en un minuto.
+2. Agrega un botón que muestre el n máximo de cada función para un tiempo dado (1 segundo, 1 hora).
+3. Grafica en escala logarítmica para ver todas las curvas a la vez.
+4. Agrega la complejidad espacial de una matriz n×n y de una lista enlazada.
+
 ## Explicación
 
 ### O grande

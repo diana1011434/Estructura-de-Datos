@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 
 - [Pilas y colas en Java](../../material/semana-08/pilas-y-colas.pdf) (PDF, 0.1 MB)
 
+## Programa completo en Java: Calculadora con pilas
+
+Escribe una expresión aritmética: con una pila hecha a mano el programa revisa que los paréntesis estén balanceados, la convierte de infija a postfija y la evalúa. Cada push y pop queda en la tabla, y se dibuja el estado de la pila.
+
+![Calculadora con pilas](../../java/semana-08/CalculadoraPila.png)
+
+Código: [CalculadoraPila.java](../../java/semana-08/CalculadoraPila.java)
+
+Para ejecutarlo: `java CalculadoraPila.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega el operador de potencia ^, que es asociativo por la derecha.
+2. Agrega corchetes y llaves al revisar el balanceo.
+3. Implementa deshacer y rehacer para la caja de texto con dos pilas.
+4. Convierte también a notación prefija.
+
 ## Explicación
 
 ### LIFO

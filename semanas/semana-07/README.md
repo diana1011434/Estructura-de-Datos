@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Navegador web:** Atrás y adelante entre páginas: una lista doblemente enlazada.
 - **Turnos rotativos:** Los juegos por turnos y la planificación round-robin del procesador usan listas circulares.
 
+## Programa completo en Java: Reproductor de música con lista doble circular
+
+Una lista de reproducción implementada como lista doblemente enlazada circular: cada canción conoce la anterior y la siguiente, y la última se enlaza con la primera, así que nunca se llega a null. Avanza, retrocede, agrega canciones, elimina la actual y salta al azar.
+
+![Reproductor de música con lista doble circular](../../java/semana-07/ReproductorCircular.png)
+
+Código: [ReproductorCircular.java](../../java/semana-07/ReproductorCircular.java)
+
+Para ejecutarlo: `java ReproductorCircular.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega el modo "repetir una" y el modo aleatorio sin repetir canciones hasta completar la vuelta.
+2. Permite mover la canción actual una posición antes o después cambiando solo referencias.
+3. Calcula la duración total recorriendo la lista una sola vez sin dar vueltas infinitas.
+4. Guarda y carga la lista desde un archivo de texto.
+
 ## Explicación
 
 ### Lista doble

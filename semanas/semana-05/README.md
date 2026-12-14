@@ -38,6 +38,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Tiendas en línea:** “Ordenar por precio” o “por más vendidos” ejecuta un algoritmo de ordenamiento sobre miles de productos.
 - **Collections.sort:** Java usa TimSort, una mezcla de merge sort e inserción, porque los datos reales suelen venir casi ordenados.
 
+## Programa completo en Java: Visualizador de algoritmos de ordenamiento
+
+Ordena el mismo arreglo con burbuja, selección, inserción, merge sort o quicksort y observa cada comparación (rojo y amarillo) y cada intercambio. Al final compara cuántas comparaciones y escrituras hizo cada algoritmo.
+
+![Visualizador de algoritmos de ordenamiento](../../java/semana-05/VisualizadorOrdenamiento.png)
+
+Código: [VisualizadorOrdenamiento.java](../../java/semana-05/VisualizadorOrdenamiento.java)
+
+Para ejecutarlo: `java VisualizadorOrdenamiento.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega shell sort y heap sort.
+2. Agrega un botón para generar arreglos casi ordenados o invertidos y compara cómo se comporta cada algoritmo.
+3. Cambia el pivote de quicksort por la mediana de tres y mide la diferencia.
+4. Haz una tabla que ejecute los cinco algoritmos sin animación y muestre sus contadores lado a lado.
+
 ## Explicación
 
 ### Métodos simples O(n²)

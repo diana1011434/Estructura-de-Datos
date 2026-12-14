@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Estruc
 - **Impresoras y servidores:** Los trabajos de impresión y las peticiones a un servidor web se atienden en cola.
 - **Urgencias:** El triage es una cola de prioridad: se atiende primero al más grave, no al que llegó primero.
 
+## Programa completo en Java: Simulador de filas de un banco
+
+Los clientes llegan al azar y esperan en una cola circular (arreglo con frente y fin que dan la vuelta); los preferenciales van en otra cola y se atienden primero. Tres cajas atienden en paralelo y se mide la espera promedio y los clientes rechazados cuando la cola está llena.
+
+![Simulador de filas de un banco](../../java/semana-09/SimuladorBanco.png)
+
+Código: [SimuladorBanco.java](../../java/semana-09/SimuladorBanco.java)
+
+Para ejecutarlo: `java SimuladorBanco.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Reemplaza las dos colas por una PriorityQueue con prioridad por tipo de cliente y hora de llegada.
+2. Agrega o quita cajas durante la simulación y observa la espera promedio.
+3. Registra en una gráfica el tamaño de la cola a lo largo del tiempo.
+4. Implementa la cola con una lista enlazada para que no tenga capacidad máxima.
+
 ## Explicación
 
 ### FIFO
